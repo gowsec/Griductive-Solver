@@ -1,9 +1,22 @@
+<div align="center">
+
 # Griductive Solver
 
-> **CSC14003: Introduction to Artificial Intelligence, Project 2**
-> Faculty of Information Technology, University of Science, VNU-HCM
+### CSC14003 · Introduction to Artificial Intelligence · Project 2
 
-Bộ giải **Griductive không đoán mò** (no-guess) bằng Python, dựa trên **logic mệnh đề, mã hóa CNF và thuật toán DPLL tự cài đặt**.
+Faculty of Information Technology · University of Science, VNU-HCM
+
+<p align="center">
+  <img src="https://img.shields.io/badge/project-Project%202-blue" alt="Project">
+  <img src="https://img.shields.io/badge/language-Python%203.10%2B-3776AB?logo=python&logoColor=white" alt="Language">
+  <img src="https://img.shields.io/badge/SAT%20Solver-Custom%20DPLL-green" alt="SAT Solver">
+  <img src="https://img.shields.io/badge/Encoding-CNF-orange" alt="Encoding">
+  <img src="https://img.shields.io/badge/GUI-Tkinter-blueviolet" alt="GUI">
+  <img src="https://img.shields.io/badge/Testing-Pytest-yellow" alt="Testing">
+  <img src="https://img.shields.io/badge/Grid-3x3%20%7C%204x4%20%7C%205x5-lightgrey" alt="Grid">
+</p>
+
+</div>
 
 ---
 
@@ -153,15 +166,11 @@ Ghi chú:
 ### 6.1 Cài đặt
 
 ```bash
-# 1. Lấy mã nguồn
-git clone <repo-url>
-cd Source
-
-# 2. (Khuyến nghị) tạo môi trường ảo
+# 1. (Khuyến nghị) tạo môi trường ảo
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
-# 3. Cài thư viện
+# 2. Cài thư viện
 pip install -r requirements.txt
 ```
 
