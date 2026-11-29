@@ -1,76 +1,76 @@
 puzzle,size,encoding,primary_vars,aux_vars,clauses,clauses_peak,sat_calls,decisions,propagations,backtracks,steps,waves,runtime_s,unique,unique_models_found,unique_decisions,unique_backtracks,unique_runtime_s,status,error,trial
-3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.005256,UNIQUE,1,4,3,0.00043,SOLVED,,1
-3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.005175,UNIQUE,1,4,3,0.00039,SOLVED,,2
-3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.005086,UNIQUE,1,4,3,0.000399,SOLVED,,3
-3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.005712,UNIQUE,1,4,3,0.000482,SOLVED,,4
-3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.005228,UNIQUE,1,4,3,0.000421,SOLVED,,5
-3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.001457,UNIQUE,1,0,0,6.1e-05,SOLVED,,1
-3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.001585,UNIQUE,1,0,0,8.2e-05,SOLVED,,2
-3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.001582,UNIQUE,1,0,0,6e-05,SOLVED,,3
-3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.001469,UNIQUE,1,0,0,5.9e-05,SOLVED,,4
-3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.001436,UNIQUE,1,0,0,6.3e-05,SOLVED,,5
-3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.005723,UNIQUE,1,4,3,0.000449,SOLVED,,1
-3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.005024,UNIQUE,1,4,3,0.00039,SOLVED,,2
-3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.005507,UNIQUE,1,4,3,0.000387,SOLVED,,3
-3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.005437,UNIQUE,1,4,3,0.000404,SOLVED,,4
-3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.006108,UNIQUE,1,4,3,0.00042,SOLVED,,5
-4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.026676,UNIQUE,1,4,3,0.000829,SOLVED,,1
-4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.028656,UNIQUE,1,4,3,0.000917,SOLVED,,2
-4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.034113,UNIQUE,1,4,3,0.001003,SOLVED,,3
-4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.037414,UNIQUE,1,4,3,0.001246,SOLVED,,4
-4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.038057,UNIQUE,1,4,3,0.000873,SOLVED,,5
-4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.008964,UNIQUE,1,0,0,0.00011,SOLVED,,1
-4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.008192,UNIQUE,1,0,0,0.000148,SOLVED,,2
-4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.007427,UNIQUE,1,0,0,0.000104,SOLVED,,3
-4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.008344,UNIQUE,1,0,0,0.000129,SOLVED,,4
-4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.006992,UNIQUE,1,0,0,0.00016,SOLVED,,5
-4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.038096,UNIQUE,1,4,4,0.001738,SOLVED,,1
-4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.038456,UNIQUE,1,4,4,0.00153,SOLVED,,2
-4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.038143,UNIQUE,1,4,4,0.001765,SOLVED,,3
-4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.027113,UNIQUE,1,4,4,0.001211,SOLVED,,4
-4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.024362,UNIQUE,1,4,4,0.001183,SOLVED,,5
-5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.097366,UNIQUE,1,4,3,0.002663,SOLVED,,1
-5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.097434,UNIQUE,1,4,3,0.002695,SOLVED,,2
-5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.112232,UNIQUE,1,4,3,0.002985,SOLVED,,3
-5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.107773,UNIQUE,1,4,3,0.003194,SOLVED,,4
-5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.104901,UNIQUE,1,4,3,0.002916,SOLVED,,5
-bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000352,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,1
-bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000335,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,2
-bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000304,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,3
-bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000288,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,4
-bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000289,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,5
-bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000244,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,1
-bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000268,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,2
-bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000334,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,3
-bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000332,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,4
-bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000286,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,5
-bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000281,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,1
-bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000292,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,2
-bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000269,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,3
-bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000269,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,4
-bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000286,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,5
-bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000543,NOT_UNIQUE,2,6,1,0.000102,STUCK,,1
-bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000553,NOT_UNIQUE,2,6,1,0.000106,STUCK,,2
-bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000532,NOT_UNIQUE,2,6,1,0.00011,STUCK,,3
-bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000526,NOT_UNIQUE,2,6,1,9.6e-05,STUCK,,4
-bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000516,NOT_UNIQUE,2,6,1,9.7e-05,STUCK,,5
-bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000237,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',1
-bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000227,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',2
-bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000225,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',3
-bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000231,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',4
-bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000265,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',5
-bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000285,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,1
-bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000289,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,2
-bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000291,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,3
-bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000279,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,4
-bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000275,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,5
-bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.000491,UNIQUE,1,0,0,0.000118,STUCK,,1
-bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.000504,UNIQUE,1,0,0,0.000129,STUCK,,2
-bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.000517,UNIQUE,1,0,0,0.000124,STUCK,,3
-bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.00046,UNIQUE,1,0,0,0.000128,STUCK,,4
-bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.000456,UNIQUE,1,0,0,0.000149,STUCK,,5
-bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000246,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,1
-bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000239,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,2
-bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000236,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,3
-bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000231,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,4
-bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000353,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,5
+3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.003624,UNIQUE,1,4,3,0.000334,SOLVED,,1
+3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.003655,UNIQUE,1,4,3,0.000316,SOLVED,,2
+3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.003457,UNIQUE,1,4,3,0.000314,SOLVED,,3
+3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.003364,UNIQUE,1,4,3,0.000308,SOLVED,,4
+3x3_01.json,3,sequential,9,21,96,96,90,16,1274,15,8,8,0.003353,UNIQUE,1,4,3,0.000296,SOLVED,,5
+3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.000942,UNIQUE,1,0,0,4.2e-05,SOLVED,,1
+3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.000953,UNIQUE,1,0,0,5.1e-05,SOLVED,,2
+3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.001023,UNIQUE,1,0,0,8.9e-05,SOLVED,,3
+3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.001015,UNIQUE,1,0,0,4.7e-05,SOLVED,,4
+3x3_02.json,3,sequential,9,0,26,26,90,0,386,0,8,8,0.000983,UNIQUE,1,0,0,4.5e-05,SOLVED,,5
+3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.003597,UNIQUE,1,4,3,0.000337,SOLVED,,1
+3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.00391,UNIQUE,1,4,3,0.000394,SOLVED,,2
+3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.003962,UNIQUE,1,4,3,0.000475,SOLVED,,3
+3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.00356,UNIQUE,1,4,3,0.000343,SOLVED,,4
+3x3_03.json,3,sequential,9,22,99,99,90,16,1295,3,8,8,0.004115,UNIQUE,1,4,3,0.000343,SOLVED,,5
+4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.01696,UNIQUE,1,4,3,0.000652,SOLVED,,1
+4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.016861,UNIQUE,1,4,3,0.000636,SOLVED,,2
+4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.017554,UNIQUE,1,4,3,0.00064,SOLVED,,3
+4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.01708,UNIQUE,1,4,3,0.000649,SOLVED,,4
+4x4_01.json,4,sequential,16,50,218,218,272,30,7678,29,15,15,0.017065,UNIQUE,1,4,3,0.00065,SOLVED,,5
+4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.003748,UNIQUE,1,0,0,6.5e-05,SOLVED,,1
+4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.003724,UNIQUE,1,0,0,7e-05,SOLVED,,2
+4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.003729,UNIQUE,1,0,0,6.5e-05,SOLVED,,3
+4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.003748,UNIQUE,1,0,0,6.4e-05,SOLVED,,4
+4x4_02.json,4,sequential,16,0,47,47,272,0,1842,0,15,15,0.003726,UNIQUE,1,0,0,6.6e-05,SOLVED,,5
+4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.017141,UNIQUE,1,4,4,0.001001,SOLVED,,1
+4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.017021,UNIQUE,1,4,4,0.000994,SOLVED,,2
+4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.016951,UNIQUE,1,4,4,0.001006,SOLVED,,3
+4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.016947,UNIQUE,1,4,4,0.000993,SOLVED,,4
+4x4_03.json,4,sequential,16,82,315,315,272,30,7928,4,15,15,0.016899,UNIQUE,1,4,4,0.001002,SOLVED,,5
+5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.072252,UNIQUE,1,4,3,0.002325,SOLVED,,1
+5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.073232,UNIQUE,1,4,3,0.002661,SOLVED,,2
+5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.074888,UNIQUE,1,4,3,0.002359,SOLVED,,3
+5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.075652,UNIQUE,1,4,3,0.002468,SOLVED,,4
+5x5_01.json,5,sequential,25,174,681,681,650,48,36968,47,24,24,0.073945,UNIQUE,1,4,3,0.002384,SOLVED,,5
+bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000154,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,1
+bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000135,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,2
+bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000127,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,3
+bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000124,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,4
+bad_contradiction.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000138,,0,0,0,,ERROR,PuzzleError: $.clues.B1: clue is not satisfied by the supplied solution,5
+bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,0.0001,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,1
+bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000101,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,2
+bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,9.7e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,3
+bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,9.6e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,4
+bad_invalid_k.json,N/A,sequential,,,,,0,0,0,0,0,0,9.8e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.k: expected a value between 0 and 3,5
+bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000118,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,1
+bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000116,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,2
+bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000132,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,3
+bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000112,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,4
+bad_missing_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000111,,0,0,0,,ERROR,PuzzleError: $.clues: missing entries for C3,5
+bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000341,NOT_UNIQUE,2,6,1,7.8e-05,STUCK,,1
+bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000354,NOT_UNIQUE,2,6,1,7.5e-05,STUCK,,2
+bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000349,NOT_UNIQUE,2,6,1,8.1e-05,STUCK,,3
+bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000365,NOT_UNIQUE,2,6,1,7.5e-05,STUCK,,4
+bad_not_unique.json,3,sequential,9,0,8,8,48,6,125,1,2,2,0.000338,NOT_UNIQUE,2,6,1,7.4e-05,STUCK,,5
+bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,9.6e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',1
+bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,9.3e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',2
+bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,9.2e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',3
+bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,9.6e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',4
+bad_schema.json,N/A,sequential,,,,,0,0,0,0,0,0,8.9e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.type: unsupported clue type 'MYSTERY',5
+bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000129,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,1
+bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000124,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,2
+bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000126,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,3
+bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.000129,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,4
+bad_solution_mismatch.json,N/A,sequential,,,,,0,0,0,0,0,0,0.00012,,0,0,0,,ERROR,PuzzleError: $.clues.A1: clue is not satisfied by the supplied solution,5
+bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.000322,UNIQUE,1,0,0,8.3e-05,STUCK,,1
+bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.000316,UNIQUE,1,0,0,9.8e-05,STUCK,,2
+bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.000301,UNIQUE,1,0,0,8e-05,STUCK,,3
+bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.000309,UNIQUE,1,0,0,8e-05,STUCK,,4
+bad_stuck.json,3,sequential,9,5,18,18,18,13,175,0,0,0,0.000311,UNIQUE,1,0,0,8.1e-05,STUCK,,5
+bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,9.7e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,1
+bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,9.4e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,2
+bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,9.4e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,3
+bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,9.3e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,4
+bad_unknown_cell.json,N/A,sequential,,,,,0,0,0,0,0,0,9.1e-05,,0,0,0,,ERROR,PuzzleError: $.clues.A1.cell: cell 'Z9' is outside the 3x3 grid,5
