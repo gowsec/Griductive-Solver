@@ -6,15 +6,15 @@
 
 Faculty of Information Technology · University of Science, VNU-HCM
 
-<br>
-
-![Project](https://img.shields.io/badge/project-Project%202-blue)
-![Language](https://img.shields.io/badge/language-Python%203.10%2B-3776AB?logo=python&logoColor=white)
-![Solver](https://img.shields.io/badge/SAT%20Solver-Custom%20DPLL-green)
-![Encoding](https://img.shields.io/badge/Encoding-CNF-orange)
-![GUI](https://img.shields.io/badge/GUI-Tkinter-blueviolet)
-![Testing](https://img.shields.io/badge/Testing-Pytest-yellow)
-![Grid](https://img.shields.io/badge/Grid-3x3%20%7C%204x4%20%7C%205x5-lightgrey)
+<p align="center">
+  <img src="https://img.shields.io/badge/project-Project%202-blue" alt="Project">
+  <img src="https://img.shields.io/badge/language-Python%203.10%2B-3776AB?logo=python&logoColor=white" alt="Language">
+  <img src="https://img.shields.io/badge/SAT%20Solver-Custom%20DPLL-green" alt="SAT Solver">
+  <img src="https://img.shields.io/badge/Encoding-CNF-orange" alt="Encoding">
+  <img src="https://img.shields.io/badge/GUI-Tkinter-blueviolet" alt="GUI">
+  <img src="https://img.shields.io/badge/Testing-Pytest-yellow" alt="Testing">
+  <img src="https://img.shields.io/badge/Grid-3x3%20%7C%204x4%20%7C%205x5-lightgrey" alt="Grid">
+</p>
 
 </div>
 
