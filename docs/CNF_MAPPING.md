@@ -1,10 +1,10 @@
 # CNF_MAPPING.md
 
-Ánh xạ từ **clue có cấu trúc** sang **CNF**. Đây là đặc tả cho `logic/encoder.py`, `cardinality.py` và là nguyên liệu trực tiếp cho mục *CNF encoding* của báo cáo.
+Ánh xạ từ **clue có cấu trúc** sang **CNF**. Đây là đặc tả cho `griductive/logic/encoder.py` và là nguyên liệu trực tiếp cho mục *CNF encoding* của báo cáo.
 
 - Chủ sở hữu: M3
 - Phụ thuộc: [`ARCHITECTURE.md`](ARCHITECTURE.md) (mục 4 và 5)
-- Trạng thái: `DRAFT`
+- Trạng thái: `DRAFT` (đối chiếu code ngày 29/11/2026)
 
 ---
 
@@ -135,7 +135,7 @@ Gọi `m = |R|`, `x₁ … x_m` là biến của các ô trong `R` (theo thứ t
 | `AtLeast(m)` | `m` unit clause `(+xₜ)` |
 | `k > m` hoặc `k < 0` | `ClueError` (đã chặn ở mục 1.3) |
 
-`EXACTLY(k, R)` = `AtMost(k) ∧ AtLeast(k)` (trùng clause thì loại).
+`EXACTLY(k, R)` là phép nối danh sách clause `AtMost(k)` và `AtLeast(k)`; encoder không loại clause trùng.
 
 ### 4.2 Combinatorial (trực tiếp)
 
@@ -163,7 +163,7 @@ Chứng minh ngắn (đưa vào báo cáo):
 
 Kích thước tối đa: với `m ≤ 8` (vùng hàng xóm hoặc hàng/cột của lưới ≤ 5×5) thì `C(8,4) = 70` clause, rất nhỏ. Với `CELLS` lớn (ví dụ 13 ô trong lưới 5×5) có thể lên đến `C(13,7) = 1716` clause cho mỗi nửa, vẫn chấp nhận được; với `m` lớn hơn thì dùng 4.3.
 
-**Ngưỡng chuyển cách mã hóa:** nếu tổng số clause ước lượng `> 50 000` (cấu hình được) thì encoder tự chuyển sang sequential counter cho clue đó và ghi cảnh báo.
+**Không có tự động chuyển encoding.** `CNFEncoder(n, encoding=...)` dùng đúng cấu hình được truyền vào. Ở `combinatorial`, số clause có thể tăng rất nhanh; muốn dùng counter phải chọn `encoding="sequential"`.
 
 ### 4.3 Sequential counter (dạng tương đương hai chiều)
 
@@ -198,7 +198,7 @@ Chi phí: khoảng `4·m·K` clause và `m·K` biến phụ; nhỏ hơn combinat
 
 > Hạng `s[i][j]` bị `⊥` (vì `j > i`) phải được **thay trực tiếp** khi sinh clause (bỏ clause đã thỏa hoặc bỏ literal sai), không cấp biến cho nó.
 
-Lợi ích của dạng tương đương hai chiều: thỏa I2, và **tái sử dụng được** cho `COMPARE` (mục 6.2).
+Counter của `Count` được mã hóa hai chiều; các biến trạng thái được xác định hoàn toàn từ biến chính. `COMPARE` dùng bộ đếm hai chiều riêng trong nhánh vùng lớn (mục 6.2).
 
 ### 4.4 Ví dụ dẫn xuất cho báo cáo
 
@@ -326,13 +326,14 @@ Chi tiết các ca: xem [`TEST_CASES.md`](TEST_CASES.md), nhóm `CNF-*`.
 
 | Tình huống | Cách mã hóa |
 |---|---|
-| Vùng `Count` có `C(m, ·) ≤ 50 000` clause | Combinatorial (mặc định) |
-| Quá ngưỡng | Sequential counter, ghi cảnh báo |
+| `Count`, encoding mặc định | Combinatorial |
 | `--encoding sequential` | Ép dùng sequential cho mọi clue đếm |
+| `Count`, `encoding="combinatorial"` | Tổ hợp trực tiếp, không có ngưỡng tự chuyển |
+| `Count`, `encoding="sequential"` | Counter unary hai chiều |
 | `PARITY`, `m ≤ 8` | Trực tiếp; `m > 8` chuỗi XOR |
-| `COMPARE`, `|U| ≤ 10` | Trực tiếp; ngược lại bộ đếm đơn phân |
+| `COMPARE`, `|U| ≤ 10` | Liệt kê gán trực tiếp; ngược lại bộ đếm unary hai chiều |
 
-Hai cờ cho thực nghiệm (xem [`EXPERIMENTS.md`](EXPERIMENTS.md)): `--encoding {combinatorial,sequential}`.
+CLI thực nghiệm nhận `--encoding {combinatorial,sequential}`; lựa chọn này ảnh hưởng clue `Count`. `PARITY` và `COMPARE` chọn cách theo kích thước vùng như trên.
 
 ---
 
