@@ -101,8 +101,26 @@ class GUITests(unittest.TestCase):
         list(deduction_loop(engine, agent, trace))
         gui.refresh()
         rendered = gui.clue_listbox.get("1.0", tk.END).lower()
-        for family in ("exactly", "at least", "at most", "even", "criminal count"):
+        for family in ("exactly", "at least", "at most", "even", "greater than"):
             self.assertIn(family, rendered)
+        self.assertNotIn("clue@", rendered)
+
+    def test_gui_displays_human_clue_text_when_available(self) -> None:
+        from griductive.engine.game_engine import GameEngine
+        from griductive.logic.agent import LogicAgent
+
+        path = Path(__file__).resolve().parents[1] / "puzzles" / "bad_stuck.json"
+        engine = GameEngine.load(str(path), LogicAgent().classify)
+        gui = self.GriductiveGUI(self.root, engine)
+
+        rendered = gui.clue_listbox.get("1.0", tk.END)
+
+        cell = CellId(0, 0)
+        character = engine.puzzle.characters[cell]
+        expected = f"{character.name}: {engine.puzzle.human_clues[cell]}"
+
+        self.assertIn(expected, rendered)
+        self.assertNotIn("clue@", rendered)
 
     def test_loading_puzzle_clears_selection_and_updates_title(self) -> None:
         from griductive.engine.game_engine import GameEngine
