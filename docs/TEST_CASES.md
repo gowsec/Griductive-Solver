@@ -27,7 +27,7 @@ Mỗi test trong code có docstring ghi ID (ví dụ `"""CNF-014: EXACTLY(1) tr�
 | Nhóm | Module | Người viết | Reviewer |
 |---|---|---|---|
 | `MODEL`, `LOAD`, `ENG` | `model/`, `io/`, `engine/` | M2 | M3 |
-| `CNF` | `logic/varmap, semantics, cardinality, encoder` | M3 | M4 |
+| `CNF` | `logic/varmap, semantics, encoder` | M3 | M4 |
 | `DPLL`, `ENT`, `AGT` | `logic/dpll, entailment, agent` | M4 | M2 |
 | `UNQ`, `TRC`, `LOOP`, `GUI` | `logic/uniqueness, trace`, `orchestration/`, `gui/` | M5 | M1 |
 | `ISO`, `E2E` | toàn hệ thống | M1 | M5 |
@@ -121,7 +121,7 @@ Dùng **oracle giả** (`lambda state, cell: Classification(...)`) để test đ
 | CNF-29 | `n_primary = N²`; `n_aux`, `n_clauses` khớp thực tế | Thống kê đúng |
 | CNF-30 | Cùng input gọi hai lần | Cùng danh sách clause (thứ tự xác định) |
 | CNF-31 | Tham số sai (`k > |R|`, `a = b`, vùng rỗng) | `ClueError`, không sinh CNF |
-| CNF-32 | Vùng vượt ngưỡng 50 000 | Tự chuyển sequential, có cảnh báo |
+| CNF-32 | Chọn encoding tường minh cho vùng lớn | `combinatorial` giữ nguyên cách tổ hợp; `sequential` dùng counter, không tự chuyển |
 
 ### 2.5 `DPLL`: SAT solver (M4)
 
@@ -270,9 +270,9 @@ Nội dung từng puzzle do M2 thiết kế; **kỳ vọng** dưới đây là h
 | `4x4_03.json` | 4×4 | Có cả `PARITY` và `COMPARE` | `UNIQUE`, `SOLVED` |
 | `5x5_01.json` | 5×5 | Chỉ lật sẵn A1; clue vùng 6/25 ô và liên kết tuần tự tạo nhiều wave suy diễn | `UNIQUE`, `SOLVED`, DPLL có rẽ nhánh |
 
-Các puzzle chuẩn được kiểm uniqueness bằng M5 (`check_uniqueness`). Puzzle 3×3
-và 4×4 còn được đối chiếu vét cạn qua `semantics.holds` khi module semantics
-có mặt; test nằm ở `tests/test_sample_puzzles.py`.
+Các puzzle chuẩn được kiểm uniqueness bằng `check_uniqueness`. Puzzle 3×3
+và 4×4 còn được đối chiếu qua `semantics.holds`; test nằm ở
+`tests/test_sample_puzzles.py`.
 
 ### 4.2 Puzzle cố ý lỗi (phải bị phát hiện đúng)
 
@@ -304,7 +304,7 @@ Bộ puzzle 3×3 tối thiểu (≤ 5 clue) viết tay trong code test (không c
 | **DPLL (10)** | Có unit propagation, phát hiện xung đột, branching xác định, backtrack; SAT trả model đầy đủ; ghi decisions/propagations/backtracks/runtime; khớp vét cạn | DPLL-01..18 |
 | **Agent (20)** | Phân loại đúng; **không đoán** (AGT-04); trace đủ trường; uniqueness check riêng; hint không đọc `solution`; xử lý `STUCK` và `INCONSISTENT` | ENT-*, AGT-*, UNQ-*, TRC-*, LOOP-* |
 | **Thực nghiệm (10)** | Chạy đủ bộ puzzle 3×3, 4×4 (+5×5); đủ 6 chỉ số; failure/timeout được ghi | E2E-04, `EXPERIMENTS.md` |
-| **Báo cáo / Video** | Không có test tự động; xem checklist trong `TASKS.md` | |
+| **Báo cáo / Video** | Không có test tự động; kiểm tra thủ công theo yêu cầu môn học | |
 
 ---
 
@@ -327,4 +327,4 @@ pytest tests/ -k "semantics" -x           # dừng ở lỗi đầu tiên
 1. Người sở hữu module chịu trách nhiệm sửa, trừ khi lỗi nằm ở test.
 2. Nếu lỗi nằm ở **interface** (hai module hiểu khác nhau), báo M1 và ghi vào mục 13 của `ARCHITECTURE.md`.
 3. Không "sửa" test cho khớp code khi chưa chứng minh được kỳ vọng sai. Với CNF và SAT, chuẩn vàng là `semantics.holds` và vét cạn.
-4. Lỗi tìm thấy sau khi nộp bản nháp báo cáo: ghi vào `TASKS.md`, cập nhật số liệu liên quan trong `EXPERIMENTS.md`.
+4. Lỗi tìm thấy sau khi nộp bản nháp báo cáo: ghi nhận trong issue/nhật ký nhóm và cập nhật số liệu liên quan trong `EXPERIMENTS.md`.

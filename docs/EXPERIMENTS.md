@@ -2,9 +2,9 @@
 
 Thiết kế thực nghiệm đánh giá toàn hệ thống: bộ puzzle, chỉ số, quy trình chạy, các so sánh và cách báo cáo kết quả (kể cả failure và timeout).
 
-- Chủ sở hữu: M5 (chạy, phân tích); M2 hỗ trợ vẽ bảng/biểu đồ; M3, M4 cung cấp phân tích chuyên môn
+- Chủ sở hữu: M5 (chạy, phân tích); M2 hỗ trợ sinh bảng; M3, M4 cung cấp phân tích chuyên môn
 - Phụ thuộc: [`ARCHITECTURE.md`](ARCHITECTURE.md), [`CNF_MAPPING.md`](CNF_MAPPING.md), [`TEST_CASES.md`](TEST_CASES.md)
-- Trạng thái: `DRAFT` (đã đồng bộ với code ngày 22/11/2026; các phần chưa cài đặt được đánh dấu *(kế hoạch)*)
+- Trạng thái: `DRAFT` (đối chiếu code ngày 29/11/2026; các phân tích E3/E5 chưa được xuất trực tiếp thành bảng)
 
 ---
 
@@ -48,7 +48,7 @@ Quy tắc:
 
 ### 3.1 Định nghĩa
 
-Mỗi lần chạy một puzzle ghi một dòng CSV. Các chỉ số được tổng hợp **trên toàn bộ lần giải** (từ trạng thái đầu đến terminal).
+Mỗi trial của một puzzle ghi một dòng CSV thô. `run_suite` chạy một warmup không ghi nhận, sau đó ghi mỗi trial riêng; `report_tables` tổng hợp trung vị của 5 trial.
 
 | Cột CSV | Định nghĩa | Nguồn |
 |---|---|---|
@@ -59,22 +59,20 @@ Mỗi lần chạy một puzzle ghi một dòng CSV. Các chỉ số được t�
 | `aux_vars` | Số biến phụ của **KB cuối cùng** (khi đã lộ nhiều clue nhất) | `KB.n_aux` |
 | `clauses` | Số clause của **KB cuối cùng** | `KB.n_clauses` |
 | `clauses_peak` | Số clause lớn nhất qua các bước (nếu khác `clauses`) | runner |
-| `sat_calls` | **Tổng** số lần gọi `DPLLSolver.solve` trong lúc giải (mọi truy vấn của `classify`) | cộng `len(queries)` từ trace |
-| `decisions` | Tổng số lần quyết định (phân nhánh) | cộng `SolverStats.decisions` |
-| `propagations` | Tổng số lần lan truyền unit | cộng `SolverStats.propagations` |
-| `backtracks` | Tổng số lần quay lui | cộng `SolverStats.backtracks` |
+| `sat_calls` | Số truy vấn của vòng suy diễn **cộng** số lượt gọi cho uniqueness | trace + runner |
+| `decisions`, `propagations`, `backtracks` | Thống kê DPLL của vòng suy diễn **cộng** uniqueness | trace + uniqueness report |
 | `steps` | Số bước suy diễn (mỗi `ACCEPTED` là một bước) | số `TraceStep` |
 | `waves` | Số đợt lật (định nghĩa ở 3.2) | runner |
 | `runtime_s` | Thời gian chạy toàn bộ vòng suy diễn (giây, `time.perf_counter`) | runner |
 | `unique` | Kết quả `check_uniqueness`: `UNIQUE`, `NOT_UNIQUE`, `UNSAT` | M5 |
-| `unique_runtime_s` | Thời gian riêng của `check_uniqueness` | runner |
+| `unique_models_found`, `unique_decisions`, `unique_propagations`, `unique_backtracks`, `unique_runtime_s` | Số model tìm được (tối đa 2), thống kê riêng và thời gian uniqueness | runner |
 | `status` | `SOLVED`, `STUCK`, `INCONSISTENT`, `TIMEOUT`, `ERROR` | terminal của trace |
 | `error` | Thông điệp lỗi (rỗng nếu không có) | runner |
 | `trial` | Số lần lặp (xem mục 4.2) | runner |
 
 > Với `TIMEOUT` hoặc `ERROR`: vẫn ghi các chỉ số đã thu được đến lúc dừng, đánh dấu `status` tương ứng. **Không bỏ dòng.**
 
-**Hiện trạng `runner.py`:** runner dùng chung `deduction_loop` với GUI; CSV ghi đầy đủ các cột ở mục 3.1 gồm `encoding`, thống kê KB/DPLL (`sat_calls`, `decisions`, `propagations`, `backtracks` tổng hợp cả lượt giải lẫn lượt kiểm duy nhất), `steps`, `waves`, thông tin uniqueness (`unique`, `unique_models_found`, `unique_decisions`, `unique_backtracks`, `unique_runtime_s`), `status`/`error` và `trial`. `sat_calls` bao gồm cả truy vấn tìm ô forced, truy vấn xác nhận trong `engine.submit`, và các lần gọi DPLL của `check_uniqueness`. Khi `TIMEOUT` vẫn giữ nguyên thống kê DPLL đã thu được đến thời điểm dừng.
+**Hiện trạng `runner.py`:** CSV có thêm `clauses_peak`, `unique_sat_calls` không được xuất riêng, còn `unique_propagations` được xuất riêng. `sat_calls` và các thống kê DPLL tổng hợp bao gồm cả `check_uniqueness`. Trong vòng giải, `sat_calls` gồm truy vấn phân loại từng ô chưa giải và lần xác nhận lại verdict trong `engine.submit`. Timeout chỉ áp dụng cho `deduction_loop`; bước uniqueness hiện không nhận timeout. `runtime_s` chỉ đo vòng suy diễn, uniqueness được đo riêng bằng `unique_runtime_s`. Khi vòng suy diễn timeout, thống kê đã thu được được giữ lại.
 
 ### 3.2 Định nghĩa "đợt lật" (wave)
 
@@ -90,9 +88,9 @@ Suy diễn là **đơn điệu**: một ô đã được suy ra thì vẫn đư�
 
 ### 3.3 Quy tắc đếm
 
-- `sat_calls` gồm **hai** truy vấn (`KB ∧ ¬C` và `KB ∧ C`) cho mỗi ô được `classify`; không có truy vấn `SAT(KB)` riêng. Tính cả truy vấn của các ô **không** được suy ra (UNKNOWN), vì chúng là chi phí thật.
-- Thống kê của `check_uniqueness` **không** cộng vào các cột giải; ghi riêng (`unique_*`).
-- Chi phí của engine (hiển thị, lật thẻ) rất nhỏ; vẫn nằm trong `runtime_s` vì đo toàn vòng lặp.
+- `classify` thực hiện đúng hai truy vấn (`KB ∧ ¬C` và `KB ∧ C`). `deduction_loop` phân loại mọi ô chưa giải trong snapshot hiện tại, nên UNKNOWN cũng đóng góp chi phí.
+- `sat_calls` và ba thống kê DPLL tổng cộng có uniqueness; chi tiết uniqueness được lặp riêng trong các cột `unique_*`.
+- `runtime_s` đo thời gian vòng suy diễn; `unique_runtime_s` đo uniqueness riêng.
 - Số liệu DPLL chỉ so sánh được khi cùng chiến lược chọn biến và cùng cấu hình (pure-literal bật/tắt).
 
 ---
@@ -115,16 +113,16 @@ python main.py solve puzzles/4x4_01.json --trace-csv results/trace_4x4.csv
 python main.py experiment --suite puzzles/ --encoding combinatorial --out results/comb.csv
 python main.py experiment --suite puzzles/ --encoding sequential    --out results/seq.csv
 
-# (kế hoạch, M2/M5) Sinh bảng và biểu đồ
-python -m griductive.experiments.report_tables --in results/ --out results/figures/
+# Sinh bảng Markdown từ comb.csv và seq.csv
+python -m griductive.experiments.report_tables --in results/ --out results/summary_tables.md
 ```
 
 ### 4.2 Thông số
 
 | Thông số | Giá trị |
 |---|---|
-| Timeout mỗi puzzle | 60 giây (cho toàn bộ vòng suy diễn). Với `5x5` có thể nâng lên 300 giây, **ghi rõ trong báo cáo** |
-| Lặp | 5 lần cho mỗi (puzzle, cấu hình); **chỉ số đếm** (SAT calls, decisions, ...) giống nhau giữa các lần vì chương trình xác định; `runtime_s` báo **trung vị** và khoảng min–max |
+| Timeout | Mặc định 60 giây cho vòng suy diễn; bước uniqueness hiện không nằm trong ngân sách timeout |
+| Lặp | Mặc định 5 trial cho mỗi puzzle/encoding; CSV giữ từng trial. `report_tables` báo trung vị, không báo min–max |
 | Khởi động | Bỏ lần chạy đầu (làm nóng cache/import), không tính vào kết quả |
 | Thứ tự chạy | Cố định (sắp xếp theo tên file) |
 | Seed | Không cần (không có ngẫu nhiên). Nếu sau này thêm ngẫu nhiên thì phải ghi seed |
@@ -180,9 +178,9 @@ Nguyên tắc: **không loại bất kỳ puzzle nào khỏi kết quả** vì l
 - **Lưu ý:** hai puzzle khác nhau về nội dung nên **không so sánh trực tiếp tuyệt đối**; so sánh trên **số clause mỗi clue** (đo riêng bằng cách mã hóa từng clue, không cần chạy solver) để cô lập chi phí mã hóa của extension.
 - **Bảng bổ sung:** chi phí mã hóa của từng loại clue: số clause và biến phụ với các kích thước vùng 3, 4, 5, 8 ô.
 
-### E5: Pure-literal elimination (RQ5, chỉ khi M4 cài đặt)
+### E5: Pure-literal elimination (RQ5, tùy chọn)
 
-- **Dữ liệu:** cùng bộ puzzle, bật/tắt `pure_literal`.
+- **Dữ liệu:** cùng bộ puzzle, bật/tắt `DPLLSolver(pure_literal=...)`; runner hiện không cung cấp tùy chọn này nên cần một lệnh/script riêng.
 - **Ghi:** `decisions`, `propagations`, `backtracks`, `runtime_s`.
 - **Quan sát:** pure-literal thường ít ảnh hưởng với KB sinh ra từ clue (nhiều literal xuất hiện cả hai dấu); ghi nhận số liệu thực tế thay vì giả định.
 
@@ -201,7 +199,7 @@ Báo cáo như **kết quả thành công** của hệ thống (hệ thống nh�
 ### E7: Stress (RQ7)
 
 - **Dữ liệu:** `5x5_*` và, nếu có thể, một puzzle `5x5` cố ý có vùng `CELLS` lớn (ví dụ 13 ô) để buộc chọn cách mã hóa.
-- **Ghi:** thời gian, số clause, timeout. Encoder **không tự chuyển** sang sequential; phải chạy riêng hai cấu hình `--encoding` *(kế hoạch)* để so sánh.
+- **Ghi:** thời gian, số clause, timeout. Encoder **không tự chuyển** sang sequential; chạy riêng hai cấu hình `--encoding` để so sánh.
 - **Quan sát:** nút thắt nằm ở encoder (nổ clause) hay solver; ví dụ đã đo: `Count EQ 12` trên 25 ô, combinatorial sinh khoảng 9,6 triệu clause (~5 giây chỉ để mã hóa).
 
 ---
@@ -271,7 +269,7 @@ Ai cũng có thể chạy lại từ đầu bằng các lệnh ở mục 4.1 và
 | Khung `runner.py` + định dạng CSV | M5 | Giai đoạn 2 |
 | Thiết kế bộ puzzle và bảng mô tả | M2 | Giai đoạn 2 |
 | Chạy toàn bộ (E1–E7) | M5 | Đầu Giai đoạn 3 |
-| `report_tables.py` (bảng, hình) | M2 (hỗ trợ M5) | Giai đoạn 3, sau khi có CSV |
+| `report_tables.py` (bảng Markdown) | M2 (hỗ trợ M5) | Giai đoạn 3, sau khi có CSV |
 | Phân tích E2 (mã hóa) | M3 | Giai đoạn 3 |
 | Phân tích E1/E3/E5 (DPLL, agent) | M4 | Giai đoạn 3 |
 | Viết mục Experiments trong báo cáo | M5 | Giai đoạn 3 |

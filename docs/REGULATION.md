@@ -2,7 +2,7 @@
 
 Quy ước làm việc chung của nhóm.
 - Chủ sở hữu tài liệu: Quang
-- Liên quan: [`ARCHITECTURE.md`](ARCHITECTURE.md), [`TASKS.md`](TASKS.md), [`TEST_CASES.md`](TEST_CASES.md)
+- Liên quan: [`ARCHITECTURE.md`](ARCHITECTURE.md), [`TEST_CASES.md`](TEST_CASES.md), [`EXPERIMENTS.md`](EXPERIMENTS.md)
 - Trạng thái: `FROZEN`
 
 ---
