@@ -3,7 +3,7 @@
 Tài liệu kiến trúc và **hợp đồng interface** của Griductive Solver.
 Mọi thay đổi interface phải qua **đề xuất → Leader duyệt → thông báo cả nhóm**.
 
-- Trạng thái: `FROZEN` (đã đồng bộ với code ngày 22/11/2026; xem mục 13)
+- Trạng thái: `FROZEN` (đối chiếu với code ngày 29/11/2026; xem mục 13)
 - Chủ sở hữu tài liệu: Quang
 
 ---
@@ -85,7 +85,7 @@ engine, logic  ←  orchestration  ←  gui, experiments  ←  main.py
 | `griductive/orchestration/runner_loop.py` | M5 | vòng lặp suy diễn (generator) |
 | `griductive/orchestration/integration_cli.py` | M1 | CLI tích hợp loader → encoder → DPLL (`main.py cli`) |
 | `griductive/gui/` | M5 | Tkinter |
-| `griductive/experiments/` | M5 | runner, bảng, biểu đồ |
+| `griductive/experiments/` | M5 | runner và sinh bảng Markdown |
 
 Mỗi người viết unit test cho module mình sở hữu trong `tests/`.
 
@@ -315,7 +315,7 @@ Quy trình `classify`:
 3. Chỉ `SAT(KB ∧ Cᵢ)` sai → `INNOCENT`.
 4. Cả hai đúng → `UNKNOWN`.
 
-Vì vậy mỗi ô được phân loại tốn đúng 2 `SatQueryRecord`.
+Mỗi ô được phân loại tạo đúng hai `SatQueryRecord`; nếu KB UNSAT thì cả hai giả định đều UNSAT và verdict là `INCONSISTENT`.
 
 ```python
 class LogicAgent:
@@ -432,22 +432,24 @@ Trước khi gọi oracle, `reveal` raise `ValueError` nếu ô không thuộc p
 
 ```python
 def deduction_loop(engine: GameEngine, agent: LogicAgent,
-                   trace: TraceLog | None = None) -> Iterator[TraceStep]:
+                   trace: TraceLog | None = None,
+                   timeout: float | None = None) -> Iterator[TraceStep]:
     """Generator: mỗi lần yield là một bước (GUI dùng để animate từng lần lật thẻ).
-    Kết thúc khi SOLVED / STUCK / INCONSISTENT / ERROR; trạng thái cuối ghi vào `trace`
-    (tạo mới nếu không truyền). Hiện chưa có `timeout` riêng (M5 sẽ bổ sung, ghi TIMEOUT)."""
+    Kết thúc khi SOLVED / STUCK / INCONSISTENT / TIMEOUT / ERROR; timeout là ngân sách
+    wall-clock cho toàn vòng suy diễn. Trạng thái cuối ghi vào `trace` nếu được truyền."""
 ```
 
 ```
 step = 0
 while not engine.is_solved():
     state = engine.public_state()
-    forced = agent.next_forced(state)
-    if forced is None:  terminal = STUCK (hoặc INCONSISTENT); break
-    cell, verdict = forced
-    result = engine.submit(cell, status_of(verdict))
+    phân loại mọi ô chưa giải trong snapshot state
+    nếu hết timeout: terminal = TIMEOUT; break
+    nếu KB INCONSISTENT: terminal = INCONSISTENT; break
+    nếu không có ô forced: terminal = STUCK; break
+    lật lần lượt mọi ô forced tìm được trong snapshot (một wave)
+    sau mỗi lần lật, yield TraceStep(...)
     step += 1
-    yield TraceStep(step, ids(state.revealed_clues), queries, (cell, status), result.revealed_clue.id)
 ```
 
 `deduction_loop` là **nơi duy nhất** hai bên gặp nhau: gọi agent bằng `PublicState`, gọi engine bằng verdict.
